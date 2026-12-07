@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: quickkart-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: quickkart
+    ports: ["3306:3306"]
+    volumes: ["mysql-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  backend:
+    build: ./backend
+    container_name: quickkart-backend
+    depends_on:
+      mysql: {condition: service_healthy}
+    environment:
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASSWORD: root123
+    ports: ["8080:8080"]
+    restart: on-failure
+  frontend:
+    build: ./frontend
+    container_name: quickkart-frontend
+    depends_on: [backend]
+    ports: ["3000:80"]
+    restart: unless-stopped
+volumes:
+  mysql-data:
