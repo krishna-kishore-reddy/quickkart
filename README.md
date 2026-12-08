@@ -10,7 +10,15 @@ Requirements: Docker Desktop (or Docker Engine) with the Compose plugin.
 # From the project root (the folder containing docker-compose.yml)
 docker compose up --build
 ```
+```bash
+Backend needs the folloing env variables
 
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=quickkart
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+```
 Wait for the MySQL health check and backend startup. Then open:
 
 - **Frontend:** http://localhost:3000
